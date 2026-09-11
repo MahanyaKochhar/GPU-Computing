@@ -1,0 +1,9 @@
+# Build outputs
+/vector_add
+*.o
+*.out
+/build/
+
+# Local agent metadata
+/.agents/
+/.codex/

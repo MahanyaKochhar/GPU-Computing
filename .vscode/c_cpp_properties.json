@@ -1,0 +1,16 @@
+{
+    "configurations": [
+        {
+            "name": "Linux CUDA",
+            "compilerPath": "/apps/compilers/cuda/12.8.1/bin/nvcc",
+            "includePath": [
+                "${workspaceFolder}",
+                "/apps/compilers/cuda/12.8.1/include"
+            ],
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "linux-gcc-x64"
+        }
+    ],
+    "version": 4
+}
