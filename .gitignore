@@ -2,6 +2,7 @@
 /vector_add
 *.o
 *.out
+*.err
 /build/
 
 # Local agent metadata
