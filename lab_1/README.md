@@ -7,7 +7,7 @@
 - Scheduler: Slurm, `hpg-turin` partition, `eel4930` account
 - Allocation: 1 L4 GPU, 1 task, 1 CPU, 4 GiB memory, 10-minute limit
 - CUDA module: `cuda/12.8.1`
-- CUDA target architecture: `sm_89`
+- GPU compute capability: 8.9
 - Compiler: CUDA compilation tools 12.8, `V12.8.93`
 - Compiler build: `cuda_12.8.r12.8/compiler.35583870_0`
 
@@ -63,7 +63,7 @@ cd /blue/eel4930/kochharm/code/lab_1
 
 module load cuda/12.8.1
 
-nvcc -O3 -std=c++17 -arch=sm_89 vector_add.cu -o vector_add
+nvcc -O2 -lineinfo vector_add.cu -o vector_add
 
 ./vector_add 1
 ./vector_add 255
@@ -110,7 +110,7 @@ cat vector_add_<JOB_ID>.err
 
 ## Correctness verification
 
-Correctness evidence is recorded in the batch output from Slurm job `43358546`: [vector_add_43358546.out](vector_add_43358546.out). The file reports `PASS` for all six input sizes and ends with `===== All test cases completed =====`, showing that every command in the batch script completed successfully. For each test, `PASS` means every GPU result was within `1e-5` of the corresponding CPU reference result. The corresponding error file, [vector_add_43358546.err](vector_add_43358546.err), is empty.
+Correctness evidence is recorded in the batch output from Slurm job `43696130`: [vector_add_43696130.out](vector_add_43696130.out). The file reports `PASS` for all six input sizes and ends with `===== All test cases completed =====`, showing that every command in the batch script completed successfully. For each test, `PASS` means every GPU result was within `1e-5` of the corresponding CPU reference result. Slurm recorded the job as `COMPLETED` with exit code `0:0` and an allocation of one NVIDIA L4 GPU. The corresponding [error file](vector_add_43696130.err) contains only an `nvcc` deprecation warning about offline compilation for GPU architectures earlier than compute capability 7.5; it contains no compilation, CUDA runtime, or verification errors.
 
 ## Results
 
@@ -124,12 +124,12 @@ Normal integer division rounds down. Adding `threadsPerBlock - 1` makes it round
 
 | N | Blocks | Threads per block | Warm-ups | CPU/GPU match | CPU time (ms) | GPU kernel time (ms) | GPU copies + kernel time (ms) | GPU full time (ms) | CPU / GPU kernel speedup | CPU / GPU copies + kernel speedup | CPU / GPU full speedup |
 |---:|---:|---:|---:|:---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 256 | 10 | PASS | 0.000120 | 0.006641 | 0.028313 | 0.112501 | 0.018070x | 0.004238x | 0.001067x |
-| 255 | 1 | 256 | 10 | PASS | 0.000140 | 0.006570 | 0.025158 | 0.113041 | 0.021309x | 0.005565x | 0.001238x |
-| 256 | 1 | 256 | 10 | PASS | 0.000140 | 0.006180 | 0.024787 | 0.111028 | 0.022654x | 0.005648x | 0.001261x |
-| 257 | 2 | 256 | 10 | PASS | 0.000150 | 0.006600 | 0.024617 | 0.110798 | 0.022727x | 0.006093x | 0.001354x |
-| 1,000 | 4 | 256 | 10 | PASS | 0.000301 | 0.006660 | 0.025569 | 0.111108 | 0.045195x | 0.011772x | 0.002709x |
-| 100,000,000 | 390,625 | 256 | 10 | PASS | 29.347378 | 5.123422 | 60.844136 | 85.000669 | 5.728081x | 0.482337x | 0.345261x |
+| 1 | 1 | 256 | 10 | PASS | 0.000090 | 0.006930 | 0.041493 | 0.162626 | 0.012987x | 0.002169x | 0.000553x |
+| 255 | 1 | 256 | 10 | PASS | 0.000191 | 0.006280 | 0.028293 | 0.131189 | 0.030414x | 0.006751x | 0.001456x |
+| 256 | 1 | 256 | 10 | PASS | 0.000201 | 0.006439 | 0.027081 | 0.129836 | 0.031216x | 0.007422x | 0.001548x |
+| 257 | 2 | 256 | 10 | PASS | 0.000201 | 0.005678 | 0.026770 | 0.129426 | 0.035400x | 0.007508x | 0.001553x |
+| 1,000 | 4 | 256 | 10 | PASS | 0.000411 | 0.006981 | 0.027892 | 0.134955 | 0.058874x | 0.014735x | 0.003045x |
+| 100,000,000 | 390,625 | 256 | 10 | PASS | 33.288400 | 5.086560 | 62.896819 | 89.937181 | 6.544384x | 0.529254x | 0.370129x |
 
 ## Problem encountered
 
@@ -140,5 +140,5 @@ With help from AI and additional reading, I understood that vector addition perf
 
 ChatGPT was used for:
 
-1. Generating HiPerGator commands for compiling and executing the program. I verified these commands by executing Slurm job `43358546`; its results are recorded in [vector_add_43358546.out](vector_add_43358546.out), and its [error file](vector_add_43358546.err) is empty.
-2. Understanding the timing mechanism implemented with C++ `std::chrono` and CUDA synchronization. I verified the timing implementation by reviewing the measurements produced by job `43358546` for all six test sizes.
+1. Generating HiPerGator commands for compiling and executing the program. I verified these commands by executing Slurm job `43696130`; its results are recorded in [vector_add_43696130.out](vector_add_43696130.out). Its [error file](vector_add_43696130.err) contains only the compiler deprecation warning described above.
+2. Understanding the timing mechanism implemented with C++ `std::chrono` and CUDA synchronization. I verified the timing implementation by reviewing the measurements produced by job `43696130` for all six test sizes.

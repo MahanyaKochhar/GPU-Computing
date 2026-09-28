@@ -8,15 +8,16 @@
 #include<cstdlib>
 using namespace std;
 
-inline void cuda_check(cudaError_t e)
+inline void cuda_check(cudaError_t e, const char* call, const char* file, int line)
 {
     if (e != cudaSuccess)
     {
-        fprintf(stderr, "CUDA: %s\n", cudaGetErrorString(e));
+        fprintf(stderr, "CUDA error at %s:%d for %s: %s\n",
+                file, line, call, cudaGetErrorString(e));
         exit(1);
     }
 }
-#define CUDA_CHECK(call) cuda_check(call)
+#define CUDA_CHECK(call) cuda_check((call), #call, __FILE__, __LINE__)
 
 __global__ void vecadd_kernel(float* x , float* y , float* z, int N)
 {
@@ -120,9 +121,12 @@ int main(int argc, char** argv)
     cout << "GPU kernel time: " << kernel_ms << " ms\n";
     cout << "GPU (copies + kernel) time: " << gpu_ms << " ms\n";
     cout << "GPU (full) time: " << full_gpu_ms << " ms\n";
-    cout << "CPU / GPU kernel speedup: " << cpu_ms / kernel_ms << "x\n";
-    cout << "CPU / GPU (copies + kernel) speedup: " << cpu_ms / gpu_ms << "x\n";
-    cout << "CPU / GPU full speedup: " << cpu_ms / full_gpu_ms << "x\n";
+    if (pass)
+    {
+        cout << "CPU / GPU kernel speedup: " << cpu_ms / kernel_ms << "x\n";
+        cout << "CPU / GPU (copies + kernel) speedup: " << cpu_ms / gpu_ms << "x\n";
+        cout << "CPU / GPU full speedup: " << cpu_ms / full_gpu_ms << "x\n";
+    }
 
     return pass ? 0 : 1;
 }

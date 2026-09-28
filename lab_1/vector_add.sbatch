@@ -15,7 +15,7 @@ set -euo pipefail
 cd /blue/eel4930/kochharm/code/lab_1
 module load cuda/12.8.1
 
-nvcc -O3 -std=c++17 -arch=sm_89 vector_add.cu -o vector_add
+nvcc -O2 -lineinfo vector_add.cu -o vector_add
 
 run_case()
 {
