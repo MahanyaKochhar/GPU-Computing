@@ -9,3 +9,6 @@
 /.agents/
 /.codex/
 slides/
+
+# Lab 2 Python environment
+/lab_2/.venv/
