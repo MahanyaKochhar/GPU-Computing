@@ -1,6 +1,6 @@
-# GPU Computing — EEL4930
+# GPU Computing — EEL5934
 
-This repository contains code and notes for the GPU Computing EEL4930 class at UF.
+This repository contains code and notes for the GPU Computing EEL5934 class at UF.
 
 ## Requirements
 
