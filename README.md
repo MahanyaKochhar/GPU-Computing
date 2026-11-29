@@ -1,4 +1,4 @@
-# GPU Computing — EEL4930
+# GPU Computing — EEL5934
 
 CUDA implementations and experiment reports for the GPU Computing course at the University of Florida. The labs progress from basic GPU execution to multidimensional workloads and performance optimization.
 
