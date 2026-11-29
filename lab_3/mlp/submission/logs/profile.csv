@@ -1,0 +1,4 @@
+layer,dram_util_percent,l2_hit_percent,l1tex_util_percent,achieved_occupancy_percent,registers_per_thread,register_block_limit,dram_read_bytes,dram_write_bytes,dram_bytes_per_output
+1,5.76,98.53,77.47,37.47,88.0,1.0,36589440.0,15328128.0,6.374109491999455
+2,7.25,97.59,76.98,37.51,88.0,1.0,60592896.0,6889728.0,16.32408482968991
+3,11.4,95.6,73.64,37.49,88.0,1.0,27620864.0,128.0,13.496697776691914

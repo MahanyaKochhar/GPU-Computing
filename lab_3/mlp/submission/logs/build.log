@@ -1,0 +1,158 @@
+===== experiments: 00_naive_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+3123fe7f7cb0c3885734cc5f7bfbf1cf01bce9e8a23493d7b61952554bfb50c3  src/student.cu
+
+===== experiments: 01_tiling_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+2b0371bf8af8b842b5ca357989a7bbbd0cb23b5183af7522e76daad85fbd41dc  src/student.cu
+
+===== experiments: 02_corner_turning_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+00efb0e70f3bbdbc2300986729496a4d17a24099fe711807404334a579122721  src/student.cu
+
+===== experiments: 03_fusion_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+3d4cb287bf60a4179e8233743ca2fbb5642ced8057706f934840f8bb2a728425  src/student.cu
+
+===== experiments: 04_coarsening_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+d2d4f10b6adf1214fabba0ed56b34d4c35e7d669218a6ff4b05c9bc8405eafdd  src/student.cu
+
+===== experiments: 05_padding_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+5eb8f15c20cc26711a7d46fc8cb83d8e07e322ce32ff16444fa6dbf65deeca74  src/student.cu
+
+===== experiments: final_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+60d99922c4f35dc33fe14ec1f5f2082467f94f8882a05b7eca381752d8eca2ef  src/student.cu
+
+===== experiments: sweep_t16_c1_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+5f9d2a39beeaff203c93cca003c97e35b00b6e46b43c4aa9e4a725a641da449d  src/student.cu
+
+===== experiments: sweep_t16_c2_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+5eb8f15c20cc26711a7d46fc8cb83d8e07e322ce32ff16444fa6dbf65deeca74  src/student.cu
+
+===== experiments: sweep_t16_c4_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+13dd1a0116e65c125365d96163674f48ca456aa298091c8c3d0f8fad72cad606  src/student.cu
+
+===== experiments: sweep_t16_c8_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+f6e037db51e20017636a0e52b92b72081bcf3aa9a40ceaf3e6100ef1fc457f26  src/student.cu
+
+===== experiments: sweep_t24_c8_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+60d99922c4f35dc33fe14ec1f5f2082467f94f8882a05b7eca381752d8eca2ef  src/student.cu
+
+===== experiments: sweep_t32_c1_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+ac1bb03a34456fa22782b5f52b671718b3e369c8d3ad6f8c1a7acac3663d29fa  src/student.cu
+
+===== experiments: sweep_t32_c2_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+961be68cde8728868e0b8b1f2c22a694d018138bcf766e498a1e9b3bed5ae78b  src/student.cu
+
+===== experiments: sweep_t32_c4_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+1b8e3a7decfe50806a1b959ccb5db42383cd71ad97e23078a5b0791db33a5e1d  src/student.cu
+
+===== experiments: sweep_t32_c8_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+ccb26a2eba8a267542f7b8ec73a078e7ec97090c9307ae2746d7a170ec7c8eec  src/student.cu
+
+===== experiments: sweep_t8_c1_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+04a4b830cdec5c51fbb7cdf4eb17f90276b346f3a296bb18c57ca28a5eea9802  src/student.cu
+
+===== experiments: sweep_t8_c2_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+26d29b1a676119a086e9be1e62d4b19fca907ecc5d700cb9b15a017a5dab2b3f  src/student.cu
+
+===== experiments: sweep_t8_c4_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+093a2c26257ac8b428029b720dd8719c8df70af23f0a076fdac387982d8c2f3a  src/student.cu
+
+===== experiments: sweep_t8_c8_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+95662f272a7c62d2746535dbf381effe56ec0990ac6ee1475cbc75143c3c99a3  src/student.cu
+
+===== experiments: tile_tuning_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+63f907810fadcb45a918b5f5d3884e84a9eb8fc264bc97a093721c40026eef27  src/student.cu
+
+===== profile: final_build.log =====
+command: make
+nvcc -O3 -std=c++17 -arch=sm_89 -lineinfo -Iinclude -Xcompiler -fopenmp -lgomp -o mlp src/baseline.cu src/main.cu src/student.cu src/gen.cpp src/ref_cpu.cpp src/verify.cpp
+
+command_exit=0
+
+===== profile: final_clean.log =====
+command: make clean
+rm -f mlp
+
+command_exit=0

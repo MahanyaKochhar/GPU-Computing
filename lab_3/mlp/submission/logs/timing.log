@@ -1,0 +1,1419 @@
+===== experiments: 00_naive_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3966.943 per_iter_ms=39.6694 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=00_naive tile=16 coarsen=1
+[student_kernel] name=matmul_naive threads=256 kernel_max_threads=1024 registers=38 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=4040.543 per_iter_ms=40.4054 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 0.98x (per-iteration, baseline 39.6694 ms, student 40.4054 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 00_naive_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3990.707 per_iter_ms=39.9071 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=00_naive tile=16 coarsen=1
+[student_kernel] name=matmul_naive threads=256 kernel_max_threads=1024 registers=38 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=4062.741 per_iter_ms=40.6274 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 0.98x (per-iteration, baseline 39.9071 ms, student 40.6274 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 00_naive_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3989.966 per_iter_ms=39.8997 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=00_naive tile=16 coarsen=1
+[student_kernel] name=matmul_naive threads=256 kernel_max_threads=1024 registers=38 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=4068.238 per_iter_ms=40.6824 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 0.98x (per-iteration, baseline 39.8997 ms, student 40.6824 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 00_naive_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4006.390 per_iter_ms=40.0639 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=00_naive tile=16 coarsen=1
+[student_kernel] name=matmul_naive threads=256 kernel_max_threads=1024 registers=38 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=4076.910 per_iter_ms=40.7691 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 0.98x (per-iteration, baseline 40.0639 ms, student 40.7691 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 00_naive_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4001.098 per_iter_ms=40.0110 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=00_naive tile=16 coarsen=1
+[student_kernel] name=matmul_naive threads=256 kernel_max_threads=1024 registers=38 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=4103.607 per_iter_ms=41.0361 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 0.98x (per-iteration, baseline 40.0110 ms, student 41.0361 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 01_tiling_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4003.904 per_iter_ms=40.0390 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=01_tiling tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=2048 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=2060.176 per_iter_ms=20.6018 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.94x (per-iteration, baseline 40.0390 ms, student 20.6018 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 01_tiling_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3997.151 per_iter_ms=39.9715 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=01_tiling tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=2048 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=2057.133 per_iter_ms=20.5713 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.94x (per-iteration, baseline 39.9715 ms, student 20.5713 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 01_tiling_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4002.190 per_iter_ms=40.0219 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=01_tiling tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=2048 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=2059.520 per_iter_ms=20.5952 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.94x (per-iteration, baseline 40.0219 ms, student 20.5952 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 01_tiling_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4004.029 per_iter_ms=40.0403 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=01_tiling tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=2048 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=2061.938 per_iter_ms=20.6194 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.94x (per-iteration, baseline 40.0403 ms, student 20.6194 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 01_tiling_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3997.218 per_iter_ms=39.9722 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=01_tiling tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=2048 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=2060.805 per_iter_ms=20.6081 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.94x (per-iteration, baseline 39.9722 ms, student 20.6081 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 02_corner_turning_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3996.063 per_iter_ms=39.9606 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=02_corner_turning tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=2048 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=2680.548 per_iter_ms=26.8055 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.49x (per-iteration, baseline 39.9606 ms, student 26.8055 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 02_corner_turning_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3999.977 per_iter_ms=39.9998 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=02_corner_turning tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=2048 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=2680.733 per_iter_ms=26.8073 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.49x (per-iteration, baseline 39.9998 ms, student 26.8073 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 02_corner_turning_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4004.677 per_iter_ms=40.0468 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=02_corner_turning tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=2048 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=2683.385 per_iter_ms=26.8338 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.49x (per-iteration, baseline 40.0468 ms, student 26.8338 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 02_corner_turning_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4005.366 per_iter_ms=40.0537 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=02_corner_turning tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=2048 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=2686.802 per_iter_ms=26.8680 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.49x (per-iteration, baseline 40.0537 ms, student 26.8680 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 02_corner_turning_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4016.125 per_iter_ms=40.1612 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=02_corner_turning tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=2048 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=2690.509 per_iter_ms=26.9051 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.49x (per-iteration, baseline 40.1612 ms, student 26.9051 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 03_fusion_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4007.103 per_iter_ms=40.0710 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=03_fusion tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=2048 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student] iters=100 total_ms=2680.644 per_iter_ms=26.8064 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.49x (per-iteration, baseline 40.0710 ms, student 26.8064 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 03_fusion_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4010.532 per_iter_ms=40.1053 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=03_fusion tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=2048 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student] iters=100 total_ms=2675.988 per_iter_ms=26.7599 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.50x (per-iteration, baseline 40.1053 ms, student 26.7599 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 03_fusion_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4012.532 per_iter_ms=40.1253 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=03_fusion tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=2048 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student] iters=100 total_ms=2680.601 per_iter_ms=26.8060 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.50x (per-iteration, baseline 40.1253 ms, student 26.8060 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 03_fusion_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4002.962 per_iter_ms=40.0296 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=03_fusion tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=2048 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student] iters=100 total_ms=2677.857 per_iter_ms=26.7786 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.49x (per-iteration, baseline 40.0296 ms, student 26.7786 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 03_fusion_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4010.383 per_iter_ms=40.1038 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=03_fusion tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=2048 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student] iters=100 total_ms=2679.141 per_iter_ms=26.7914 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.50x (per-iteration, baseline 40.1038 ms, student 26.7914 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 04_coarsening_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3993.301 per_iter_ms=39.9330 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=04_coarsening tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=53 shared_bytes=3072 local_bytes=0 active_blocks=4 estimated_occupancy=0.666667
+[student] iters=100 total_ms=1692.535 per_iter_ms=16.9253 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.36x (per-iteration, baseline 39.9330 ms, student 16.9253 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 04_coarsening_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4013.165 per_iter_ms=40.1316 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=04_coarsening tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=53 shared_bytes=3072 local_bytes=0 active_blocks=4 estimated_occupancy=0.666667
+[student] iters=100 total_ms=1698.199 per_iter_ms=16.9820 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.36x (per-iteration, baseline 40.1316 ms, student 16.9820 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 04_coarsening_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4011.082 per_iter_ms=40.1108 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=04_coarsening tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=53 shared_bytes=3072 local_bytes=0 active_blocks=4 estimated_occupancy=0.666667
+[student] iters=100 total_ms=1697.755 per_iter_ms=16.9776 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.36x (per-iteration, baseline 40.1108 ms, student 16.9776 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 04_coarsening_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4015.439 per_iter_ms=40.1544 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=04_coarsening tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=53 shared_bytes=3072 local_bytes=0 active_blocks=4 estimated_occupancy=0.666667
+[student] iters=100 total_ms=1699.827 per_iter_ms=16.9983 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.36x (per-iteration, baseline 40.1544 ms, student 16.9983 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 04_coarsening_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4011.584 per_iter_ms=40.1158 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=04_coarsening tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=53 shared_bytes=3072 local_bytes=0 active_blocks=4 estimated_occupancy=0.666667
+[student] iters=100 total_ms=1699.007 per_iter_ms=16.9901 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.36x (per-iteration, baseline 40.1158 ms, student 16.9901 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 05_padding_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4007.097 per_iter_ms=40.0710 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=3136 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1340.082 per_iter_ms=13.4008 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.99x (per-iteration, baseline 40.0710 ms, student 13.4008 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 05_padding_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4002.090 per_iter_ms=40.0209 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=3136 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1344.064 per_iter_ms=13.4406 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.98x (per-iteration, baseline 40.0209 ms, student 13.4406 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 05_padding_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4007.619 per_iter_ms=40.0762 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=3136 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1340.193 per_iter_ms=13.4019 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.99x (per-iteration, baseline 40.0762 ms, student 13.4019 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 05_padding_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4005.090 per_iter_ms=40.0509 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=3136 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1340.845 per_iter_ms=13.4085 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.99x (per-iteration, baseline 40.0509 ms, student 13.4085 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: 05_padding_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4015.671 per_iter_ms=40.1567 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=3136 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1344.622 per_iter_ms=13.4462 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.99x (per-iteration, baseline 40.1567 ms, student 13.4462 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: final_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4002.296 per_iter_ms=40.0230 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=24 coarsen=8
+[student_kernel] name=matmul_tiled threads=576 kernel_max_threads=640 registers=88 shared_bytes=20832 local_bytes=0 active_blocks=1 estimated_occupancy=0.375000
+[student] iters=100 total_ms=876.999 per_iter_ms=8.7700 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.56x (per-iteration, baseline 40.0230 ms, student 8.7700 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: final_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3997.270 per_iter_ms=39.9727 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=24 coarsen=8
+[student_kernel] name=matmul_tiled threads=576 kernel_max_threads=640 registers=88 shared_bytes=20832 local_bytes=0 active_blocks=1 estimated_occupancy=0.375000
+[student] iters=100 total_ms=874.297 per_iter_ms=8.7430 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.57x (per-iteration, baseline 39.9727 ms, student 8.7430 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: final_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4007.127 per_iter_ms=40.0713 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=24 coarsen=8
+[student_kernel] name=matmul_tiled threads=576 kernel_max_threads=640 registers=88 shared_bytes=20832 local_bytes=0 active_blocks=1 estimated_occupancy=0.375000
+[student] iters=100 total_ms=877.521 per_iter_ms=8.7752 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.57x (per-iteration, baseline 40.0713 ms, student 8.7752 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: final_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4009.752 per_iter_ms=40.0975 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=24 coarsen=8
+[student_kernel] name=matmul_tiled threads=576 kernel_max_threads=640 registers=88 shared_bytes=20832 local_bytes=0 active_blocks=1 estimated_occupancy=0.375000
+[student] iters=100 total_ms=878.166 per_iter_ms=8.7817 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.57x (per-iteration, baseline 40.0975 ms, student 8.7817 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: final_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3994.551 per_iter_ms=39.9455 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=24 coarsen=8
+[student_kernel] name=matmul_tiled threads=576 kernel_max_threads=640 registers=88 shared_bytes=20832 local_bytes=0 active_blocks=1 estimated_occupancy=0.375000
+[student] iters=100 total_ms=874.836 per_iter_ms=8.7484 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.57x (per-iteration, baseline 39.9455 ms, student 8.7484 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c1_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3997.029 per_iter_ms=39.9703 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=2112 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1959.818 per_iter_ms=19.5982 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.04x (per-iteration, baseline 39.9703 ms, student 19.5982 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c1_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4006.603 per_iter_ms=40.0660 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=2112 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1962.364 per_iter_ms=19.6236 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.04x (per-iteration, baseline 40.0660 ms, student 19.6236 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c1_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4006.780 per_iter_ms=40.0678 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=2112 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1961.146 per_iter_ms=19.6115 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.04x (per-iteration, baseline 40.0678 ms, student 19.6115 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c1_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4008.033 per_iter_ms=40.0803 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=2112 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1959.569 per_iter_ms=19.5957 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.05x (per-iteration, baseline 40.0803 ms, student 19.5957 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c1_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4005.444 per_iter_ms=40.0544 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=2112 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1964.408 per_iter_ms=19.6441 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.04x (per-iteration, baseline 40.0544 ms, student 19.6441 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c2_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3992.937 per_iter_ms=39.9294 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=3136 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1337.804 per_iter_ms=13.3780 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.98x (per-iteration, baseline 39.9294 ms, student 13.3780 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c2_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4000.114 per_iter_ms=40.0011 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=3136 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1338.325 per_iter_ms=13.3833 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.99x (per-iteration, baseline 40.0011 ms, student 13.3833 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c2_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4002.607 per_iter_ms=40.0261 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=3136 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1337.452 per_iter_ms=13.3745 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.99x (per-iteration, baseline 40.0261 ms, student 13.3745 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c2_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4008.930 per_iter_ms=40.0893 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=3136 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1338.768 per_iter_ms=13.3877 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.99x (per-iteration, baseline 40.0893 ms, student 13.3877 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c2_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4012.650 per_iter_ms=40.1265 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=3136 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1339.081 per_iter_ms=13.3908 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 3.00x (per-iteration, baseline 40.1265 ms, student 13.3908 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c4_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4003.510 per_iter_ms=40.0351 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=4
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=5184 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student] iters=100 total_ms=1019.507 per_iter_ms=10.1951 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 3.93x (per-iteration, baseline 40.0351 ms, student 10.1951 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c4_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4001.134 per_iter_ms=40.0113 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=4
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=5184 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student] iters=100 total_ms=1020.370 per_iter_ms=10.2037 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 3.92x (per-iteration, baseline 40.0113 ms, student 10.2037 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c4_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3999.231 per_iter_ms=39.9923 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=4
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=5184 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student] iters=100 total_ms=1019.854 per_iter_ms=10.1985 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 3.92x (per-iteration, baseline 39.9923 ms, student 10.1985 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c4_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4013.181 per_iter_ms=40.1318 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=4
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=5184 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student] iters=100 total_ms=1022.447 per_iter_ms=10.2245 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 3.93x (per-iteration, baseline 40.1318 ms, student 10.2245 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c4_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4013.082 per_iter_ms=40.1308 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=4
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=5184 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student] iters=100 total_ms=1022.646 per_iter_ms=10.2265 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 3.92x (per-iteration, baseline 40.1308 ms, student 10.2265 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c8_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3996.524 per_iter_ms=39.9652 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=8
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=768 registers=74 shared_bytes=9280 local_bytes=0 active_blocks=3 estimated_occupancy=0.500000
+[student] iters=100 total_ms=903.175 per_iter_ms=9.0318 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.42x (per-iteration, baseline 39.9652 ms, student 9.0318 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c8_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4008.635 per_iter_ms=40.0864 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=8
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=768 registers=74 shared_bytes=9280 local_bytes=0 active_blocks=3 estimated_occupancy=0.500000
+[student] iters=100 total_ms=905.218 per_iter_ms=9.0522 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.43x (per-iteration, baseline 40.0864 ms, student 9.0522 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c8_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4003.949 per_iter_ms=40.0395 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=8
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=768 registers=74 shared_bytes=9280 local_bytes=0 active_blocks=3 estimated_occupancy=0.500000
+[student] iters=100 total_ms=905.887 per_iter_ms=9.0589 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.42x (per-iteration, baseline 40.0395 ms, student 9.0589 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c8_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4011.713 per_iter_ms=40.1171 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=8
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=768 registers=74 shared_bytes=9280 local_bytes=0 active_blocks=3 estimated_occupancy=0.500000
+[student] iters=100 total_ms=901.520 per_iter_ms=9.0152 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.45x (per-iteration, baseline 40.1171 ms, student 9.0152 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t16_c8_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4009.011 per_iter_ms=40.0901 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=8
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=768 registers=74 shared_bytes=9280 local_bytes=0 active_blocks=3 estimated_occupancy=0.500000
+[student] iters=100 total_ms=902.534 per_iter_ms=9.0253 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.44x (per-iteration, baseline 40.0901 ms, student 9.0253 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t24_c8_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3991.569 per_iter_ms=39.9157 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=24 coarsen=8
+[student_kernel] name=matmul_tiled threads=576 kernel_max_threads=640 registers=88 shared_bytes=20832 local_bytes=0 active_blocks=1 estimated_occupancy=0.375000
+[student] iters=100 total_ms=871.552 per_iter_ms=8.7155 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.58x (per-iteration, baseline 39.9157 ms, student 8.7155 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t24_c8_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3994.507 per_iter_ms=39.9451 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=24 coarsen=8
+[student_kernel] name=matmul_tiled threads=576 kernel_max_threads=640 registers=88 shared_bytes=20832 local_bytes=0 active_blocks=1 estimated_occupancy=0.375000
+[student] iters=100 total_ms=874.057 per_iter_ms=8.7406 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.57x (per-iteration, baseline 39.9451 ms, student 8.7406 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t24_c8_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4006.393 per_iter_ms=40.0639 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=24 coarsen=8
+[student_kernel] name=matmul_tiled threads=576 kernel_max_threads=640 registers=88 shared_bytes=20832 local_bytes=0 active_blocks=1 estimated_occupancy=0.375000
+[student] iters=100 total_ms=875.782 per_iter_ms=8.7578 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.57x (per-iteration, baseline 40.0639 ms, student 8.7578 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t24_c8_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4008.186 per_iter_ms=40.0819 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=24 coarsen=8
+[student_kernel] name=matmul_tiled threads=576 kernel_max_threads=640 registers=88 shared_bytes=20832 local_bytes=0 active_blocks=1 estimated_occupancy=0.375000
+[student] iters=100 total_ms=876.161 per_iter_ms=8.7616 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.57x (per-iteration, baseline 40.0819 ms, student 8.7616 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t24_c8_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4001.949 per_iter_ms=40.0195 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=24 coarsen=8
+[student_kernel] name=matmul_tiled threads=576 kernel_max_threads=640 registers=88 shared_bytes=20832 local_bytes=0 active_blocks=1 estimated_occupancy=0.375000
+[student] iters=100 total_ms=875.475 per_iter_ms=8.7547 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.57x (per-iteration, baseline 40.0195 ms, student 8.7547 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t32_c1_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4002.187 per_iter_ms=40.0219 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=1
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=8320 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=100 total_ms=1835.892 per_iter_ms=18.3589 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.18x (per-iteration, baseline 40.0219 ms, student 18.3589 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t32_c1_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4008.049 per_iter_ms=40.0805 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=1
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=8320 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=100 total_ms=1837.047 per_iter_ms=18.3705 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.18x (per-iteration, baseline 40.0805 ms, student 18.3705 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t32_c1_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4007.391 per_iter_ms=40.0739 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=1
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=8320 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=100 total_ms=1838.350 per_iter_ms=18.3835 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.18x (per-iteration, baseline 40.0739 ms, student 18.3835 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t32_c1_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4003.046 per_iter_ms=40.0305 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=1
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=8320 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=100 total_ms=1838.921 per_iter_ms=18.3892 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.18x (per-iteration, baseline 40.0305 ms, student 18.3892 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t32_c1_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4004.402 per_iter_ms=40.0440 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=1
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=8320 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=100 total_ms=1839.130 per_iter_ms=18.3913 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.18x (per-iteration, baseline 40.0440 ms, student 18.3913 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t32_c2_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4000.973 per_iter_ms=40.0097 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=2
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=12416 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=100 total_ms=1220.644 per_iter_ms=12.2064 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 3.28x (per-iteration, baseline 40.0097 ms, student 12.2064 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t32_c2_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4004.988 per_iter_ms=40.0499 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=2
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=12416 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=100 total_ms=1221.437 per_iter_ms=12.2144 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 3.28x (per-iteration, baseline 40.0499 ms, student 12.2144 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t32_c2_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3993.999 per_iter_ms=39.9400 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=2
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=12416 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=100 total_ms=1221.835 per_iter_ms=12.2183 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 3.27x (per-iteration, baseline 39.9400 ms, student 12.2183 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t32_c2_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4000.756 per_iter_ms=40.0076 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=2
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=12416 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=100 total_ms=1223.265 per_iter_ms=12.2327 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 3.27x (per-iteration, baseline 40.0076 ms, student 12.2327 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t32_c2_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4017.075 per_iter_ms=40.1708 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=2
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=12416 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=100 total_ms=1226.292 per_iter_ms=12.2629 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 3.28x (per-iteration, baseline 40.1708 ms, student 12.2629 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t32_c4_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3999.512 per_iter_ms=39.9951 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=4
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=48 shared_bytes=20608 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=100 total_ms=912.409 per_iter_ms=9.1241 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.38x (per-iteration, baseline 39.9951 ms, student 9.1241 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t32_c4_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4010.369 per_iter_ms=40.1037 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=4
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=48 shared_bytes=20608 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=100 total_ms=914.347 per_iter_ms=9.1435 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.39x (per-iteration, baseline 40.1037 ms, student 9.1435 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t32_c4_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4010.383 per_iter_ms=40.1038 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=4
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=48 shared_bytes=20608 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=100 total_ms=913.968 per_iter_ms=9.1397 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.39x (per-iteration, baseline 40.1038 ms, student 9.1397 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t32_c4_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4009.250 per_iter_ms=40.0925 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=4
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=48 shared_bytes=20608 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=100 total_ms=914.446 per_iter_ms=9.1445 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.38x (per-iteration, baseline 40.0925 ms, student 9.1445 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t32_c4_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4010.046 per_iter_ms=40.1005 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=4
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=48 shared_bytes=20608 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=100 total_ms=915.208 per_iter_ms=9.1521 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 4.38x (per-iteration, baseline 40.1005 ms, student 9.1521 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c1_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4000.874 per_iter_ms=40.0087 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=1
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=40 shared_bytes=544 local_bytes=0 active_blocks=24 estimated_occupancy=1.000000
+[student] iters=100 total_ms=2657.256 per_iter_ms=26.5726 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.51x (per-iteration, baseline 40.0087 ms, student 26.5726 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c1_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4005.873 per_iter_ms=40.0587 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=1
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=40 shared_bytes=544 local_bytes=0 active_blocks=24 estimated_occupancy=1.000000
+[student] iters=100 total_ms=2658.355 per_iter_ms=26.5836 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.51x (per-iteration, baseline 40.0587 ms, student 26.5836 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c1_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4014.471 per_iter_ms=40.1447 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=1
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=40 shared_bytes=544 local_bytes=0 active_blocks=24 estimated_occupancy=1.000000
+[student] iters=100 total_ms=2663.865 per_iter_ms=26.6387 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.51x (per-iteration, baseline 40.1447 ms, student 26.6387 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c1_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4013.880 per_iter_ms=40.1388 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=1
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=40 shared_bytes=544 local_bytes=0 active_blocks=24 estimated_occupancy=1.000000
+[student] iters=100 total_ms=2662.448 per_iter_ms=26.6245 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.51x (per-iteration, baseline 40.1388 ms, student 26.6245 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c1_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4014.025 per_iter_ms=40.1403 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=1
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=40 shared_bytes=544 local_bytes=0 active_blocks=24 estimated_occupancy=1.000000
+[student] iters=100 total_ms=2654.160 per_iter_ms=26.5416 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 1.51x (per-iteration, baseline 40.1403 ms, student 26.5416 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c2_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3996.190 per_iter_ms=39.9619 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=2
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=40 shared_bytes=800 local_bytes=0 active_blocks=24 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1827.728 per_iter_ms=18.2773 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.19x (per-iteration, baseline 39.9619 ms, student 18.2773 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c2_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4005.771 per_iter_ms=40.0577 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=2
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=40 shared_bytes=800 local_bytes=0 active_blocks=24 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1829.233 per_iter_ms=18.2923 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.19x (per-iteration, baseline 40.0577 ms, student 18.2923 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c2_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3996.269 per_iter_ms=39.9627 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=2
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=40 shared_bytes=800 local_bytes=0 active_blocks=24 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1831.087 per_iter_ms=18.3109 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.18x (per-iteration, baseline 39.9627 ms, student 18.3109 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c2_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4010.418 per_iter_ms=40.1042 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=2
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=40 shared_bytes=800 local_bytes=0 active_blocks=24 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1835.273 per_iter_ms=18.3527 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.19x (per-iteration, baseline 40.1042 ms, student 18.3527 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c2_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4016.847 per_iter_ms=40.1685 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=2
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=40 shared_bytes=800 local_bytes=0 active_blocks=24 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1836.750 per_iter_ms=18.3675 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.19x (per-iteration, baseline 40.1685 ms, student 18.3675 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c4_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3998.365 per_iter_ms=39.9836 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=4
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=48 shared_bytes=1312 local_bytes=0 active_blocks=20 estimated_occupancy=0.833333
+[student] iters=100 total_ms=1407.929 per_iter_ms=14.0793 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.84x (per-iteration, baseline 39.9836 ms, student 14.0793 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c4_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4009.236 per_iter_ms=40.0924 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=4
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=48 shared_bytes=1312 local_bytes=0 active_blocks=20 estimated_occupancy=0.833333
+[student] iters=100 total_ms=1414.181 per_iter_ms=14.1418 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.84x (per-iteration, baseline 40.0924 ms, student 14.1418 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c4_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3998.655 per_iter_ms=39.9865 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=4
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=48 shared_bytes=1312 local_bytes=0 active_blocks=20 estimated_occupancy=0.833333
+[student] iters=100 total_ms=1412.053 per_iter_ms=14.1205 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.83x (per-iteration, baseline 39.9865 ms, student 14.1205 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c4_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4012.430 per_iter_ms=40.1243 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=4
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=48 shared_bytes=1312 local_bytes=0 active_blocks=20 estimated_occupancy=0.833333
+[student] iters=100 total_ms=1405.205 per_iter_ms=14.0521 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.86x (per-iteration, baseline 40.1243 ms, student 14.0521 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c4_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4007.994 per_iter_ms=40.0799 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=4
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=48 shared_bytes=1312 local_bytes=0 active_blocks=20 estimated_occupancy=0.833333
+[student] iters=100 total_ms=1400.312 per_iter_ms=14.0031 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.86x (per-iteration, baseline 40.0799 ms, student 14.0031 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c8_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3993.651 per_iter_ms=39.9365 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=8
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=896 registers=71 shared_bytes=2336 local_bytes=0 active_blocks=14 estimated_occupancy=0.583333
+[student] iters=100 total_ms=1232.902 per_iter_ms=12.3290 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 3.24x (per-iteration, baseline 39.9365 ms, student 12.3290 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c8_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4003.600 per_iter_ms=40.0360 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=8
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=896 registers=71 shared_bytes=2336 local_bytes=0 active_blocks=14 estimated_occupancy=0.583333
+[student] iters=100 total_ms=1229.738 per_iter_ms=12.2974 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 3.26x (per-iteration, baseline 40.0360 ms, student 12.2974 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c8_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4005.004 per_iter_ms=40.0500 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=8
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=896 registers=71 shared_bytes=2336 local_bytes=0 active_blocks=14 estimated_occupancy=0.583333
+[student] iters=100 total_ms=1232.143 per_iter_ms=12.3214 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 3.25x (per-iteration, baseline 40.0500 ms, student 12.3214 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c8_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4016.185 per_iter_ms=40.1618 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=8
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=896 registers=71 shared_bytes=2336 local_bytes=0 active_blocks=14 estimated_occupancy=0.583333
+[student] iters=100 total_ms=1237.000 per_iter_ms=12.3700 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 3.25x (per-iteration, baseline 40.1618 ms, student 12.3700 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: sweep_t8_c8_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4007.225 per_iter_ms=40.0722 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=8
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=896 registers=71 shared_bytes=2336 local_bytes=0 active_blocks=14 estimated_occupancy=0.583333
+[student] iters=100 total_ms=1231.151 per_iter_ms=12.3115 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 3.25x (per-iteration, baseline 40.0722 ms, student 12.3115 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: tile_tuning_timing_1.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4001.214 per_iter_ms=40.0121 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=01_tiling tile=32 coarsen=1
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=8192 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1985.100 per_iter_ms=19.8510 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.02x (per-iteration, baseline 40.0121 ms, student 19.8510 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: tile_tuning_timing_2.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4011.100 per_iter_ms=40.1110 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=01_tiling tile=32 coarsen=1
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=8192 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1988.902 per_iter_ms=19.8890 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.02x (per-iteration, baseline 40.1110 ms, student 19.8890 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: tile_tuning_timing_3.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=3995.063 per_iter_ms=39.9506 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=01_tiling tile=32 coarsen=1
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=8192 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1989.530 per_iter_ms=19.8953 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.01x (per-iteration, baseline 39.9506 ms, student 19.8953 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: tile_tuning_timing_4.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4012.638 per_iter_ms=40.1264 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=01_tiling tile=32 coarsen=1
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=8192 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1989.558 per_iter_ms=19.8956 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.02x (per-iteration, baseline 40.1264 ms, student 19.8956 ms)
+RESULT PASS
+
+command_exit=0
+
+===== experiments: tile_tuning_timing_5.log =====
+command: ./mlp 4093 1000 1990 1010 500 7 --iters 100 --skip-ref
+[mlp] B=4093 dims=1000->1990->1010->500 seed=7 iters=100
+[baseline] iters=100 total_ms=4021.106 per_iter_ms=40.2111 repeat_rel_l2=0.000e+00
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=01_tiling tile=32 coarsen=1
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=8192 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=100 total_ms=1995.253 per_iter_ms=19.9525 repeat_rel_l2=0.000e+00
+VERIFY student_vs_baseline rel_l2=0.000e+00 (reference skipped) PASS
+SPEEDUP baseline/student = 2.02x (per-iteration, baseline 40.2111 ms, student 19.9525 ms)
+RESULT PASS
+
+command_exit=0

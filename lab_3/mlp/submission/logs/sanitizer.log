@@ -1,0 +1,1091 @@
+===== experiments: 00_naive_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.654 per_iter_ms=0.6541 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=00_naive tile=16 coarsen=1
+[student_kernel] name=matmul_naive threads=256 kernel_max_threads=1024 registers=38 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=0.639 per_iter_ms=0.6388 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 1.02x (per-iteration, baseline 0.6541 ms, student 0.6388 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: 00_naive_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=1.925 per_iter_ms=1.9254 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=00_naive tile=16 coarsen=1
+[student_kernel] name=matmul_naive threads=256 kernel_max_threads=1024 registers=38 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=2.210 per_iter_ms=2.2104 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.87x (per-iteration, baseline 1.9254 ms, student 2.2104 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: 00_naive_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.080 per_iter_ms=0.0797 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=00_naive tile=16 coarsen=1
+[student_kernel] name=matmul_naive threads=256 kernel_max_threads=1024 registers=38 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=0.076 per_iter_ms=0.0758 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 1.05x (per-iteration, baseline 0.0797 ms, student 0.0758 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: 01_tiling_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.653 per_iter_ms=0.6527 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=01_tiling tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=2048 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=0.272 per_iter_ms=0.2720 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 2.40x (per-iteration, baseline 0.6527 ms, student 0.2720 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: 01_tiling_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=2.199 per_iter_ms=2.1988 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=01_tiling tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=2048 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=50.665 per_iter_ms=50.6651 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.04x (per-iteration, baseline 2.1988 ms, student 50.6651 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: 01_tiling_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.081 per_iter_ms=0.0808 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=01_tiling tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=2048 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=0.407 per_iter_ms=0.4072 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.20x (per-iteration, baseline 0.0808 ms, student 0.4072 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: 02_corner_turning_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.680 per_iter_ms=0.6798 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=02_corner_turning tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=2048 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=0.212 per_iter_ms=0.2120 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 3.21x (per-iteration, baseline 0.6798 ms, student 0.2120 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: 02_corner_turning_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=2.226 per_iter_ms=2.2258 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=02_corner_turning tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=2048 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=39.388 per_iter_ms=39.3877 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.06x (per-iteration, baseline 2.2258 ms, student 39.3877 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: 02_corner_turning_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.083 per_iter_ms=0.0832 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=02_corner_turning tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=2048 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=0.448 per_iter_ms=0.4483 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.19x (per-iteration, baseline 0.0832 ms, student 0.4483 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: 03_fusion_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.660 per_iter_ms=0.6602 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=03_fusion tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=2048 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student] iters=1 total_ms=0.158 per_iter_ms=0.1579 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 4.18x (per-iteration, baseline 0.6602 ms, student 0.1579 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: 03_fusion_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=2.011 per_iter_ms=2.0112 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=03_fusion tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=2048 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student] iters=1 total_ms=38.241 per_iter_ms=38.2405 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.05x (per-iteration, baseline 2.0112 ms, student 38.2405 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: 03_fusion_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.086 per_iter_ms=0.0863 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=03_fusion tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=2048 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student] iters=1 total_ms=0.365 per_iter_ms=0.3646 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.24x (per-iteration, baseline 0.0863 ms, student 0.3646 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: 04_coarsening_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.658 per_iter_ms=0.6580 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=04_coarsening tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=53 shared_bytes=3072 local_bytes=0 active_blocks=4 estimated_occupancy=0.666667
+[student] iters=1 total_ms=0.216 per_iter_ms=0.2162 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 3.04x (per-iteration, baseline 0.6580 ms, student 0.2162 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: 04_coarsening_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=2.199 per_iter_ms=2.1993 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=04_coarsening tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=53 shared_bytes=3072 local_bytes=0 active_blocks=4 estimated_occupancy=0.666667
+[student] iters=1 total_ms=46.563 per_iter_ms=46.5630 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.05x (per-iteration, baseline 2.1993 ms, student 46.5630 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: 04_coarsening_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.082 per_iter_ms=0.0819 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=04_coarsening tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=53 shared_bytes=3072 local_bytes=0 active_blocks=4 estimated_occupancy=0.666667
+[student] iters=1 total_ms=0.307 per_iter_ms=0.3071 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.27x (per-iteration, baseline 0.0819 ms, student 0.3071 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: 05_padding_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.647 per_iter_ms=0.6475 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=3136 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=0.269 per_iter_ms=0.2687 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 2.41x (per-iteration, baseline 0.6475 ms, student 0.2687 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: 05_padding_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=1.966 per_iter_ms=1.9663 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=3136 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=52.435 per_iter_ms=52.4348 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.04x (per-iteration, baseline 1.9663 ms, student 52.4348 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: 05_padding_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.082 per_iter_ms=0.0821 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=3136 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=0.294 per_iter_ms=0.2942 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.28x (per-iteration, baseline 0.0821 ms, student 0.2942 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: final_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.635 per_iter_ms=0.6348 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=24 coarsen=8
+[student_kernel] name=matmul_tiled threads=576 kernel_max_threads=640 registers=88 shared_bytes=20832 local_bytes=0 active_blocks=1 estimated_occupancy=0.375000
+[student] iters=1 total_ms=0.851 per_iter_ms=0.8512 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.75x (per-iteration, baseline 0.6348 ms, student 0.8512 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: final_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=2.206 per_iter_ms=2.2060 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=24 coarsen=8
+[student_kernel] name=matmul_tiled threads=576 kernel_max_threads=640 registers=88 shared_bytes=20832 local_bytes=0 active_blocks=1 estimated_occupancy=0.375000
+[student] iters=1 total_ms=244.933 per_iter_ms=244.9328 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.01x (per-iteration, baseline 2.2060 ms, student 244.9328 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: final_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.078 per_iter_ms=0.0785 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=24 coarsen=8
+[student_kernel] name=matmul_tiled threads=576 kernel_max_threads=640 registers=88 shared_bytes=20832 local_bytes=0 active_blocks=1 estimated_occupancy=0.375000
+[student] iters=1 total_ms=0.210 per_iter_ms=0.2105 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.37x (per-iteration, baseline 0.0785 ms, student 0.2105 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t16_c1_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.700 per_iter_ms=0.6998 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=2112 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=0.227 per_iter_ms=0.2266 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 3.09x (per-iteration, baseline 0.6998 ms, student 0.2266 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t16_c1_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=2.139 per_iter_ms=2.1389 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=2112 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=47.474 per_iter_ms=47.4740 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.05x (per-iteration, baseline 2.1389 ms, student 47.4740 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: sweep_t16_c1_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.081 per_iter_ms=0.0809 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=1
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=2112 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=0.412 per_iter_ms=0.4124 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.20x (per-iteration, baseline 0.0809 ms, student 0.4124 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t16_c2_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.655 per_iter_ms=0.6551 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=3136 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=0.283 per_iter_ms=0.2832 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 2.31x (per-iteration, baseline 0.6551 ms, student 0.2832 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t16_c2_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=2.176 per_iter_ms=2.1759 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=3136 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=51.400 per_iter_ms=51.4004 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.04x (per-iteration, baseline 2.1759 ms, student 51.4004 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: sweep_t16_c2_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.080 per_iter_ms=0.0805 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=2
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=40 shared_bytes=3136 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=0.276 per_iter_ms=0.2761 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.29x (per-iteration, baseline 0.0805 ms, student 0.2761 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t16_c4_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.635 per_iter_ms=0.6346 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=4
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=5184 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student] iters=1 total_ms=0.382 per_iter_ms=0.3818 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 1.66x (per-iteration, baseline 0.6346 ms, student 0.3818 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t16_c4_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=2.009 per_iter_ms=2.0085 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=4
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=5184 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student] iters=1 total_ms=69.629 per_iter_ms=69.6293 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.03x (per-iteration, baseline 2.0085 ms, student 69.6293 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: sweep_t16_c4_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.079 per_iter_ms=0.0788 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=4
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=1024 registers=48 shared_bytes=5184 local_bytes=0 active_blocks=5 estimated_occupancy=0.833333
+[student] iters=1 total_ms=0.225 per_iter_ms=0.2254 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.35x (per-iteration, baseline 0.0788 ms, student 0.2254 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t16_c8_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.665 per_iter_ms=0.6648 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=8
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=768 registers=74 shared_bytes=9280 local_bytes=0 active_blocks=3 estimated_occupancy=0.500000
+[student] iters=1 total_ms=0.548 per_iter_ms=0.5479 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 1.21x (per-iteration, baseline 0.6648 ms, student 0.5479 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t16_c8_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=2.111 per_iter_ms=2.1114 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=8
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=768 registers=74 shared_bytes=9280 local_bytes=0 active_blocks=3 estimated_occupancy=0.500000
+[student] iters=1 total_ms=104.735 per_iter_ms=104.7348 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.02x (per-iteration, baseline 2.1114 ms, student 104.7348 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: sweep_t16_c8_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.082 per_iter_ms=0.0820 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=16 coarsen=8
+[student_kernel] name=matmul_tiled threads=256 kernel_max_threads=768 registers=74 shared_bytes=9280 local_bytes=0 active_blocks=3 estimated_occupancy=0.500000
+[student] iters=1 total_ms=0.208 per_iter_ms=0.2077 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.39x (per-iteration, baseline 0.0820 ms, student 0.2077 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t24_c8_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.660 per_iter_ms=0.6601 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=24 coarsen=8
+[student_kernel] name=matmul_tiled threads=576 kernel_max_threads=640 registers=88 shared_bytes=20832 local_bytes=0 active_blocks=1 estimated_occupancy=0.375000
+[student] iters=1 total_ms=0.856 per_iter_ms=0.8559 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.77x (per-iteration, baseline 0.6601 ms, student 0.8559 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t24_c8_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=2.083 per_iter_ms=2.0832 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=24 coarsen=8
+[student_kernel] name=matmul_tiled threads=576 kernel_max_threads=640 registers=88 shared_bytes=20832 local_bytes=0 active_blocks=1 estimated_occupancy=0.375000
+[student] iters=1 total_ms=245.157 per_iter_ms=245.1567 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.01x (per-iteration, baseline 2.0832 ms, student 245.1567 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: sweep_t24_c8_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.081 per_iter_ms=0.0810 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=24 coarsen=8
+[student_kernel] name=matmul_tiled threads=576 kernel_max_threads=640 registers=88 shared_bytes=20832 local_bytes=0 active_blocks=1 estimated_occupancy=0.375000
+[student] iters=1 total_ms=0.221 per_iter_ms=0.2213 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.37x (per-iteration, baseline 0.0810 ms, student 0.2213 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t32_c1_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.674 per_iter_ms=0.6740 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=1
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=8320 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=1 total_ms=0.499 per_iter_ms=0.4988 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 1.35x (per-iteration, baseline 0.6740 ms, student 0.4988 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t32_c1_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=2.202 per_iter_ms=2.2022 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=1
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=8320 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=1 total_ms=155.005 per_iter_ms=155.0050 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.01x (per-iteration, baseline 2.2022 ms, student 155.0050 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: sweep_t32_c1_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.079 per_iter_ms=0.0789 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=1
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=8320 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=1 total_ms=0.301 per_iter_ms=0.3014 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.26x (per-iteration, baseline 0.0789 ms, student 0.3014 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t32_c2_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.710 per_iter_ms=0.7103 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=2
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=12416 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=1 total_ms=0.641 per_iter_ms=0.6410 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 1.11x (per-iteration, baseline 0.7103 ms, student 0.6410 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t32_c2_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=2.037 per_iter_ms=2.0372 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=2
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=12416 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=1 total_ms=195.958 per_iter_ms=195.9580 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.01x (per-iteration, baseline 2.0372 ms, student 195.9580 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: sweep_t32_c2_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.079 per_iter_ms=0.0793 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=2
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=12416 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=1 total_ms=0.244 per_iter_ms=0.2441 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.33x (per-iteration, baseline 0.0793 ms, student 0.2441 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t32_c4_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.684 per_iter_ms=0.6844 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=4
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=48 shared_bytes=20608 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=1 total_ms=0.874 per_iter_ms=0.8743 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.78x (per-iteration, baseline 0.6844 ms, student 0.8743 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t32_c4_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=2.006 per_iter_ms=2.0061 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=4
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=48 shared_bytes=20608 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=1 total_ms=258.291 per_iter_ms=258.2914 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.01x (per-iteration, baseline 2.0061 ms, student 258.2914 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: sweep_t32_c4_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.079 per_iter_ms=0.0794 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=32 coarsen=4
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=48 shared_bytes=20608 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student] iters=1 total_ms=0.225 per_iter_ms=0.2247 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.35x (per-iteration, baseline 0.0794 ms, student 0.2247 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t8_c1_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.636 per_iter_ms=0.6364 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=1
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=40 shared_bytes=544 local_bytes=0 active_blocks=24 estimated_occupancy=1.000000
+[student] iters=1 total_ms=0.202 per_iter_ms=0.2024 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 3.14x (per-iteration, baseline 0.6364 ms, student 0.2024 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t8_c1_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=2.058 per_iter_ms=2.0584 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=1
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=40 shared_bytes=544 local_bytes=0 active_blocks=24 estimated_occupancy=1.000000
+[student] iters=1 total_ms=36.924 per_iter_ms=36.9245 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.06x (per-iteration, baseline 2.0584 ms, student 36.9245 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: sweep_t8_c1_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.081 per_iter_ms=0.0807 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=1
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=40 shared_bytes=544 local_bytes=0 active_blocks=24 estimated_occupancy=1.000000
+[student] iters=1 total_ms=0.628 per_iter_ms=0.6284 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.13x (per-iteration, baseline 0.0807 ms, student 0.6284 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t8_c2_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.674 per_iter_ms=0.6745 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=2
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=40 shared_bytes=800 local_bytes=0 active_blocks=24 estimated_occupancy=1.000000
+[student] iters=1 total_ms=0.255 per_iter_ms=0.2555 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 2.64x (per-iteration, baseline 0.6745 ms, student 0.2555 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t8_c2_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=2.238 per_iter_ms=2.2380 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=2
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=40 shared_bytes=800 local_bytes=0 active_blocks=24 estimated_occupancy=1.000000
+[student] iters=1 total_ms=34.084 per_iter_ms=34.0841 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.07x (per-iteration, baseline 2.2380 ms, student 34.0841 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: sweep_t8_c2_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.081 per_iter_ms=0.0805 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=2
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=40 shared_bytes=800 local_bytes=0 active_blocks=24 estimated_occupancy=1.000000
+[student] iters=1 total_ms=0.514 per_iter_ms=0.5140 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.16x (per-iteration, baseline 0.0805 ms, student 0.5140 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t8_c4_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.678 per_iter_ms=0.6775 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=4
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=48 shared_bytes=1312 local_bytes=0 active_blocks=20 estimated_occupancy=0.833333
+[student] iters=1 total_ms=0.367 per_iter_ms=0.3667 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 1.85x (per-iteration, baseline 0.6775 ms, student 0.3667 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t8_c4_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=2.117 per_iter_ms=2.1174 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=4
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=48 shared_bytes=1312 local_bytes=0 active_blocks=20 estimated_occupancy=0.833333
+[student] iters=1 total_ms=36.389 per_iter_ms=36.3886 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.06x (per-iteration, baseline 2.1174 ms, student 36.3886 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: sweep_t8_c4_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.080 per_iter_ms=0.0804 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=4
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=1024 registers=48 shared_bytes=1312 local_bytes=0 active_blocks=20 estimated_occupancy=0.833333
+[student] iters=1 total_ms=0.379 per_iter_ms=0.3793 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.21x (per-iteration, baseline 0.0804 ms, student 0.3793 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t8_c8_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.659 per_iter_ms=0.6586 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=8
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=896 registers=71 shared_bytes=2336 local_bytes=0 active_blocks=14 estimated_occupancy=0.583333
+[student] iters=1 total_ms=0.605 per_iter_ms=0.6050 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 1.09x (per-iteration, baseline 0.6586 ms, student 0.6050 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: sweep_t8_c8_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=1.985 per_iter_ms=1.9848 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=8
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=896 registers=71 shared_bytes=2336 local_bytes=0 active_blocks=14 estimated_occupancy=0.583333
+[student] iters=1 total_ms=36.361 per_iter_ms=36.3608 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.05x (per-iteration, baseline 1.9848 ms, student 36.3608 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: sweep_t8_c8_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.080 per_iter_ms=0.0796 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=05_padding tile=8 coarsen=8
+[student_kernel] name=matmul_tiled threads=64 kernel_max_threads=896 registers=71 shared_bytes=2336 local_bytes=0 active_blocks=14 estimated_occupancy=0.583333
+[student] iters=1 total_ms=0.301 per_iter_ms=0.3005 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.26x (per-iteration, baseline 0.0796 ms, student 0.3005 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: tile_tuning_memcheck.log =====
+command: compute-sanitizer --tool memcheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.703 per_iter_ms=0.7025 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=01_tiling tile=32 coarsen=1
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=8192 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=0.569 per_iter_ms=0.5693 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 1.23x (per-iteration, baseline 0.7025 ms, student 0.5693 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0
+
+===== experiments: tile_tuning_racecheck.log =====
+command: compute-sanitizer --tool racecheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=1.993 per_iter_ms=1.9931 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=01_tiling tile=32 coarsen=1
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=8192 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=155.500 per_iter_ms=155.4999 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.01x (per-iteration, baseline 1.9931 ms, student 155.4999 ms)
+RESULT PASS
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+command_exit=0
+
+===== experiments: tile_tuning_synccheck.log =====
+command: compute-sanitizer --tool synccheck --error-exitcode 1 ./mlp 100 37 53 29 10 1
+========= COMPUTE-SANITIZER
+[mlp] B=100 dims=37->53->29->10 seed=1 iters=1
+[reference] done
+[baseline] iters=1 total_ms=0.081 per_iter_ms=0.0808 repeat_rel_l2=0.000e+00
+VERIFY baseline_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+[student_config] experiment=01_tiling tile=32 coarsen=1
+[student_kernel] name=matmul_tiled threads=1024 kernel_max_threads=1024 registers=40 shared_bytes=8192 local_bytes=0 active_blocks=1 estimated_occupancy=0.666667
+[student_kernel] name=bias_relu threads=256 kernel_max_threads=1024 registers=20 shared_bytes=0 local_bytes=0 active_blocks=6 estimated_occupancy=1.000000
+[student] iters=1 total_ms=0.311 per_iter_ms=0.3112 repeat_rel_l2=0.000e+00
+VERIFY student_vs_ref rel_l2=1.024e-07 argmax_checked=100 argmax_mismatch=0 PASS
+SPEEDUP baseline/student = 0.26x (per-iteration, baseline 0.0808 ms, student 0.3112 ms)
+RESULT PASS
+========= ERROR SUMMARY: 0 errors
+
+command_exit=0

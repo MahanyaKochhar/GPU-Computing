@@ -1,0 +1,31 @@
+===== experiments =====
+c1105a-s18.ufhpc
+
+Currently Loaded Modules:
+  1) ufrc   2) cuda/12.8.1   3) gcc/12.2.0
+
+ 
+
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Fri_Feb_21_20:23:50_PST_2025
+Cuda compilation tools, release 12.8, V12.8.93
+Build cuda_12.8.r12.8/compiler.35583870_0
+
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
+
+===== profile =====
+c1105a-s18.ufhpc
+
+Currently Loaded Modules:
+  1) ufrc   2) cuda/12.8.1   3) gcc/12.2.0
+
+ 
+
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Fri_Feb_21_20:23:50_PST_2025
+Cuda compilation tools, release 12.8, V12.8.93
+Build cuda_12.8.r12.8/compiler.35583870_0
+
+[student_device] name=NVIDIA L4 uuid=4c192ad5f61f679f66574d054dfc3293 cc=8.9 sms=58 warp_size=32 max_threads_block=1024 max_threads_sm=1536 max_blocks_sm=24 regs_block=65536 regs_sm=65536 shared_block=49152 shared_sm=102400 l2_bytes=50331648 runtime=12080 driver=13020
